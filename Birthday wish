@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birthday Wish 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .container {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+    h1 {
+      font-size: 2.5em;
+      color: #ff4081;
+      margin-bottom: 20px;
+    }
+    input {
+      padding: 10px;
+      font-size: 1em;
+      border: 2px solid #ff4081;
+      border-radius: 10px;
+      outline: none;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #ff4081;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1em;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #e91e63;
+    }
+    .hidden {
+      display: none;
+    }
+    .flowers {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .flower {
+      position: absolute;
+      font-size: 24px;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      from { transform: translateY(-10%); opacity: 1; }
+      to { transform: translateY(110%); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="formBox">
+    <h1>🎂 Enter Your Name 🎂</h1>
+    <input type="text" id="nameInput" placeholder="Type your name...">
+    <br>
+    <button onclick="showWish()">Show Wish</button>
+  </div>  <div class="container hidden" id="wishBox">
+    <h1 id="wishMessage"></h1>
+    <p>🌸 May your day be filled with love, joy, and endless happiness! 🌸</p>
+  </div>  <div class="flowers" id="flowers"></div>  <script>
+    function showWish() {
+      let name = document.getElementById('nameInput').value;
+      if(name.trim() === "") name = "Friend";
+      document.getElementById('formBox').classList.add('hidden');
+      document.getElementById('wishBox').classList.remove('hidden');
+      document.getElementById('wishMessage').innerText = `🎉 Happy Birthday, ${name}! 🎉`;
+      createFlowers();
+    }
+
+    function createFlowers() {
+      const flowers = ["🌸","🌺","🌼","🌻","💐"];
+      const container = document.getElementById('flowers');
+      setInterval(() => {
+        const flower = document.createElement('div');
+        flower.classList.add('flower');
+        flower.innerText = flowers[Math.floor(Math.random() * flowers.length)];
+        flower.style.left = Math.random() * 100 + "vw";
+        flower.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        container.appendChild(flower);
+        setTimeout(() => { flower.remove(); }, 5000);
+      }, 300);
+    }
+  </script></body>
+</html>
